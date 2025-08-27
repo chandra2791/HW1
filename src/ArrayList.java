@@ -1,15 +1,17 @@
 /**
  * Your implementation of an ArrayList.
  *
- * @author YOUR NAME HERE
+ * @author CHANDRAKANTH SARAVANAN
  * @version 1.0
- * @userid YOUR USER ID HERE (i.e. gburdell3)
- * @GTID YOUR GT ID HERE (i.e. 900000000)
+ * @userid csaravanan3
+ * @GTID 902650506
  *
  * Collaborators: LIST ALL COLLABORATORS YOU WORKED WITH HERE
  *
  * Resources: LIST ALL NON-COURSE RESOURCES YOU CONSULTED HERE
  */
+
+import java.util.Scanner;
 public class ArrayList<T> {
 
     /**
@@ -20,7 +22,7 @@ public class ArrayList<T> {
     public static final int INITIAL_CAPACITY = 9;
 
     // Do not add new instance variables or modify existing ones.
-    private T[] backingArray;
+    private T[] backingArray = (T[]) new Object[INITIAL_CAPACITY];
     private int size;
 
     /**
@@ -30,7 +32,6 @@ public class ArrayList<T> {
      * to cast an Object[] to a T[] to get the generic typing.
      */
     public ArrayList() {
-
     }
 
     /**
@@ -46,8 +47,34 @@ public class ArrayList<T> {
      * @throws java.lang.IllegalArgumentException  if data is null
      */
     public void addAtIndex(int index, T data) {
+        if (data == null) {
+            throw new IllegalArgumentException("Data cannot be null.");
+        }
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("Index out of bounds.");
+        }
+
+
+        // Resize if backing array is full
+        if (size == backingArray.length) {
+            T[] newArray = (T[]) new Object[backingArray.length * 2];
+            for (int i = 0; i < size; i++) {
+                newArray[i] = backingArray[i];
+            }
+            backingArray = newArray;
+        }
+
+        // Shift elements to the right
+        for (int i = size - 1; i >= index; i--) {
+            backingArray[i + 1] = backingArray[i];
+        }
+
+        // Insert the new element
+        backingArray[index] = data;
+        size++;
 
     }
+
 
     /**
      * Adds the element to the front of the list.
@@ -61,6 +88,13 @@ public class ArrayList<T> {
      */
     public void addToFront(T data) {
 
+
+        for (int i = size; i > 0; i--)
+        {
+            backingArray[i] = backingArray[i-1];
+        }
+        backingArray[0] = data;
+        size++;
     }
 
     /**
@@ -72,7 +106,8 @@ public class ArrayList<T> {
      * @throws java.lang.IllegalArgumentException if data is null
      */
     public void addToBack(T data) {
-
+        backingArray[size] = data;
+        size++;
     }
 
     /**
@@ -87,6 +122,23 @@ public class ArrayList<T> {
      * @throws java.lang.IndexOutOfBoundsException if index < 0 or index >= size
      */
     public T removeAtIndex(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index out of bounds.");
+        }
+
+        T removed = backingArray[index];
+
+        // Shift elements to the left
+        for (int i = index; i < size - 1; i++) {
+            backingArray[i] = backingArray[i + 1];
+        }
+
+        // Null out the last element
+        backingArray[size - 1] = null;
+        size--;
+
+        return removed;
+
 
     }
 
@@ -101,6 +153,22 @@ public class ArrayList<T> {
      * @throws java.util.NoSuchElementException if the list is empty
      */
     public T removeFromFront() {
+        if (size == 0) {
+            throw new java.util.NoSuchElementException("List is empty.");
+        }
+
+        T removed = backingArray[0];
+
+        // Shift elements to the left
+        for (int i = 0; i < size - 1; i++) {
+            backingArray[i] = backingArray[i + 1];
+        }
+
+        // Null out the last slot
+        backingArray[size - 1] = null;
+        size--;
+
+        return removed;
 
     }
 
@@ -113,8 +181,18 @@ public class ArrayList<T> {
      * @throws java.util.NoSuchElementException if the list is empty
      */
     public T removeFromBack() {
+        if (size == 0) {
+            throw new java.util.NoSuchElementException("List is empty.");
+        }
 
+        T removed = backingArray[size - 1];
+        backingArray[size - 1] = null; // Prevent memory leak
+        size--;
+
+        return removed;
     }
+
+
 
     /**
      * Returns the element at the specified index.
@@ -126,6 +204,10 @@ public class ArrayList<T> {
      * @throws java.lang.IndexOutOfBoundsException if index < 0 or index >= size
      */
     public T get(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index out of bounds.");
+        }
+        return backingArray[index];
 
     }
 
@@ -137,7 +219,10 @@ public class ArrayList<T> {
      * @return true if empty, false otherwise
      */
     public boolean isEmpty() {
-
+        if (size == 0)
+        return true;
+        else
+        return false;
     }
 
     /**
@@ -149,7 +234,8 @@ public class ArrayList<T> {
      * Must be O(1).
      */
     public void clear() {
-
+        backingArray = (T[]) new Object[INITIAL_CAPACITY];
+        size = 0;
     }
 
     /**
@@ -177,4 +263,6 @@ public class ArrayList<T> {
         // DO NOT MODIFY THIS METHOD!
         return size;
     }
+
+
 }
