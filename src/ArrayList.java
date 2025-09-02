@@ -8,10 +8,13 @@
  *
  * Collaborators: LIST ALL COLLABORATORS YOU WORKED WITH HERE
  *
- * Resources: LIST ALL NON-COURSE RESOURCES YOU CONSULTED HERE
+ * Resources:
+ * 1.https://www.geeksforgeeks.org/c/c-program-to-insert-an-element-in-an-array/
+ * 2.https://www.geeksforgeeks.org/c/c-program-to-delete-an-element-in-an-array/
+ * 3.Textbook Chapter 7 page 260 7.2, page 265
  */
 
-import java.util.Scanner;
+
 public class ArrayList<T> {
 
     /**
@@ -32,6 +35,7 @@ public class ArrayList<T> {
      * to cast an Object[] to a T[] to get the generic typing.
      */
     public ArrayList() {
+        T[] newArray = (T[]) new Object[INITIAL_CAPACITY];
     }
 
     /**
@@ -51,7 +55,7 @@ public class ArrayList<T> {
             throw new IllegalArgumentException("Data cannot be null.");
         }
         if (index < 0 || index > size) {
-            throw new IndexOutOfBoundsException("Index out of bounds.");
+            throw new IndexOutOfBoundsException(" Index < 0 or index > size.");
         }
 
 
@@ -86,13 +90,24 @@ public class ArrayList<T> {
      * @param data the data to add to the front of the list
      * @throws java.lang.IllegalArgumentException if data is null
      */
+    @SuppressWarnings("checkstyle:WhitespaceAround")
     public void addToFront(T data) {
-
-
-        for (int i = size; i > 0; i--)
-        {
-            backingArray[i] = backingArray[i-1];
+        if (data == null) {
+            throw new IllegalArgumentException("Data cannot be null.");
         }
+        if (size == backingArray.length) {
+            T[] newArray = (T[]) new Object[backingArray.length * 2];
+            for (int i = 0; i < size; i++) {
+                newArray[i] = backingArray[i];
+            }
+            backingArray = newArray;
+        }
+        for (int i = size; i > 0; i--) {
+
+            backingArray[i] = backingArray[i - 1];
+
+        }
+
         backingArray[0] = data;
         size++;
     }
@@ -106,6 +121,18 @@ public class ArrayList<T> {
      * @throws java.lang.IllegalArgumentException if data is null
      */
     public void addToBack(T data) {
+        if (data == null) {
+            throw new IllegalArgumentException("Data cannot be null.");
+        }
+
+
+        if (size == backingArray.length) {
+            T[] newArray = (T[]) new Object[backingArray.length * 2];
+            for (int i = 0; i < size; i++) {
+                newArray[i] = backingArray[i];
+            }
+            backingArray = newArray;
+        }
         backingArray[size] = data;
         size++;
     }
@@ -128,7 +155,6 @@ public class ArrayList<T> {
 
         T removed = backingArray[index];
 
-        // Shift elements to the left
         for (int i = index; i < size - 1; i++) {
             backingArray[i] = backingArray[i + 1];
         }
@@ -159,7 +185,6 @@ public class ArrayList<T> {
 
         T removed = backingArray[0];
 
-        // Shift elements to the left
         for (int i = 0; i < size - 1; i++) {
             backingArray[i] = backingArray[i + 1];
         }
@@ -219,10 +244,7 @@ public class ArrayList<T> {
      * @return true if empty, false otherwise
      */
     public boolean isEmpty() {
-        if (size == 0)
-        return true;
-        else
-        return false;
+        return (size == 0);
     }
 
     /**
